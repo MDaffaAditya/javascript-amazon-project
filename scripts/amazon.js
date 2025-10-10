@@ -1,3 +1,5 @@
+import {cart} from '../data/cart.js';
+
 let productsHTML = '';
 // Accumulator pattern
 products.forEach((product) => {
