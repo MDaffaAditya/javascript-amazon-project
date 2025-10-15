@@ -3,10 +3,7 @@ import { products, getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js" // Default Export
 import { deliveryOptions, getDeliveryOption } from "../../data/deliveryOptions.js";
-
-const today = dayjs();
-const deliveryDate = today.add(7, 'days');
-console.log(deliveryDate.format('dddd, MMMM D'));
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 export function renderOrderSummary() {
     let cartSummaryHTML = '';
@@ -132,6 +129,8 @@ export function renderOrderSummary() {
                 const container = document.querySelector(`.js-cart-item-container-${productId}`);
                 container.remove();
                 updateCartQuantity();
+
+                renderPaymentSummary();
             });
         });
         
@@ -173,22 +172,24 @@ export function renderOrderSummary() {
     });
     
     function handleUpdateQuantity(productId, quantityInput) {
-    const newQuantity = Number(quantityInput.value);
+        const newQuantity = Number(quantityInput.value);
 
-    if (newQuantity <= 0 || newQuantity >= 1000) {
-        alert('Quantity must be at least 1 and less than 1000 ');
-        return; // early return
-    }
+        if (newQuantity <= 0 || newQuantity >= 1000) {
+            alert('Quantity must be at least 1 and less than 1000 ');
+            return; // early return
+        }
 
-    updateQuantity(productId, newQuantity);
+        updateQuantity(productId, newQuantity);
 
-    const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
-    quantityLabel.innerHTML = newQuantity;
+        const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
+        quantityLabel.innerHTML = newQuantity;
 
-    updateCartQuantity();
+        updateCartQuantity();
 
-    const container = document.querySelector(`.js-cart-item-container-${productId}`);
-    container.classList.remove('is-editing-quantity');
+        const container = document.querySelector(`.js-cart-item-container-${productId}`);
+        container.classList.remove('is-editing-quantity');
+
+        renderPaymentSummary();
     }
 
     document.querySelectorAll('.js-delivery-option')
@@ -197,6 +198,7 @@ export function renderOrderSummary() {
                 const {productId, deliveryOptionId} = element.dataset;
                 updateDeliveryOption(productId, deliveryOptionId);
                 renderOrderSummary();
+                renderPaymentSummary();
             });
         });
 };   
