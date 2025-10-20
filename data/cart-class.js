@@ -1,18 +1,15 @@
 import { validDeliveryOption } from "./deliveryOptions.js";
 
 class Cart {
-    cartItems = undefined;
-    localStorageKey = undefined;
-
+    cartItems;
+    #localStorageKey; // Private property use #, only accessible for inside class
     constructor(localStorageKey) {
-        this.localStorageKey = localStorageKey;
-        this.loadFromStorage();
-
-        
+        this.#localStorageKey = localStorageKey;
+        this.#loadFromStorage();   
     }
 
-    loadFromStorage() {
-        this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey));
+    #loadFromStorage() {
+        this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
         if (!this.cartItems) {
             this.cartItems = [{ // Normalizing data
@@ -29,7 +26,7 @@ class Cart {
     }
 
     saveToStorage() { //shortcut for saveToStorage: function() {}
-            localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
+            localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
         }
 
     addToCart(productId) { 
