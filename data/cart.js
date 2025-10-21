@@ -17,7 +17,6 @@ export function loadFromStorage() {
       quantity: 1,
       deliveryOptionId: '2'
     }];
-
   }
 }
 
@@ -25,21 +24,22 @@ function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
-export function addToCart(productId) { 
-   let matchingItem;
-    
-  cart.forEach((cartItem) => {
-    if (productId === cartItem.productId) {
-      matchingItem = cartItem;
-    }
-  });
+export function addToCart(productId, quantity = 1) { 
+  const totalQuantity = cart.reduce((sum, cartItem) => sum + cartItem.quantity, 0)
+  
+  let matchingItem = cart.find(cartItem => cartItem.productId === productId)
+  
+  if (totalQuantity + quantity > 1000) {
+    alert('Maximum quantity is 1000.')
+    return;
+  }
 
   if (matchingItem) {
-    matchingItem.quantity += 1;
+    matchingItem.quantity += quantity;
   } else {
     cart.push({
-      productId: productId,
-      quantity: 1,
+      productId,
+      quantity,
       deliveryOptionId: '1',
     });
   }
